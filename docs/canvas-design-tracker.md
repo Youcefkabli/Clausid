@@ -1,9 +1,17 @@
 # Canvas design tracker
 
-Status: Implemented and pushed; full local verification passed on 2026-11-20
+Status: Delivered on main. Local verification and baseline CI passed.
 Owner: Clausid maintainer and coding agent
 Issue: Not created; implementation authorized in chat
 Verified against: implementation commit `bc54f3d0f34e17313eadaeef18e9d6c36a39ffc0`
+
+## Delivery reconciliation
+
+`9ab9f21` added the delivery record on top of `bc54f3d`. Both are on `main`.
+[CI for this baseline](https://github.com/Youcefkabli/Clausid/actions/runs/44766310415)
+passed the application, PDF and operations jobs. The [migration handoff](rivet-migration-tracker.md#starting-evidence)
+records three additional regression cases for M006 and M008. Earlier results retain
+their original scope. Hosted qualification remains separate.
 
 ## Delivery — 2026-11-20
 

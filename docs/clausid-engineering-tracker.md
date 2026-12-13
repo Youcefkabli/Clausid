@@ -1,9 +1,19 @@
 # Clausid engineering adoption — tracker and handoff
 
-Status: Implemented locally; Codex activation pending
+Status: Engineering adoption delivered. Current migration handoff linked below.
 Owner: Clausid maintainer; current coding-agent implementation
 Issue: Not created; authorized in chat
-Verified against: 027772e plus local changes; no implementation commit
+Verified against: `600514c` for adoption and `9ab9f21` for the delivered baseline
+
+## Current handoff
+
+Resume the [Rivet migration](rivet-migration-plan.md) from its
+[tracker](rivet-migration-tracker.md) and [current prompt](rivet-migration-prompt.md).
+The adoption implementation landed in `600514c`. Canvas and presence followed in
+`bc54f3d`. [CI at `9ab9f21`](https://github.com/Youcefkabli/Clausid/actions/runs/44766310415)
+passed all three jobs. This supersedes the original local-only delivery status.
+The record below describes the earlier sessions. Personal hook trust, branch protection
+and hosted acceptance require their own evidence.
 
 Read the [plan](clausid-engineering-plan.md), [prompt pack](prompt.md), root/scoped instructions
 and the latest verification record before resuming. A task is implemented locally only after its
@@ -47,6 +57,8 @@ required gate passes. Local, CI, trusted-client and hosted results are independe
   scope; their existence does not establish implementation acceptance.
 
 ## Next action
+
+Historical handoff from the adoption session. See [current handoff](#current-handoff) above.
 
 Implementation and clean qualification passed. Review the concrete [implementation review](clausid-engineering-review.md).
 Reload/review the four current Codex definitions and verify personal activation; the loader still

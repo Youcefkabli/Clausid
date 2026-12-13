@@ -1,9 +1,13 @@
 # Clausid engineering adoption — coding-agent prompt pack
 
-Status: Active reusable prompt pack; adoption implementation is recorded in the tracker
+Status: Historical engineering adoption prompts. Migration work uses the linked assignment below.
 Owner: Clausid maintainer
 Issue: Not created; complete program authorized in chat
-Verified against: 027772e plus local foundation; current evidence is in the tracker
+Verified against: `600514c` for engineering adoption, recorded on `main` at `9ab9f21`
+
+**Current assignment.** Follow the [Rivet tracker](rivet-migration-tracker.md),
+[migration plan](rivet-migration-plan.md) and [single execution prompt](rivet-migration-prompt.md).
+The earlier authorizations and assignments below apply only to the prior adoption program.
 
 These are executable assignments for the [engineering plan](clausid-engineering-plan.md).
 Copy one complete numbered prompt into a coding-agent session. Read the

@@ -1,14 +1,82 @@
 # Clausid contract surface
 
-Status: Living reference; boundary migration in progress
+Status: Living reference with a separately identified migration target
 Owner: Clausid maintainer
-Verified against: 027772e plus current source; acceptance in the engineering tracker
+Verified against: `9ab9f21` for existing boundaries. Rivet interfaces are planned.
 
 The [shared module](../packages/contracts/src/index.ts) owns public schemas. Parse external
 JSON before relying on these types. A type argument on `response.json<T>()` is not a parser.
-The [program tracker](clausid-engineering-tracker.md) distinguishes schema implementation from
-consumer migration and actual verification. This reference describes compatibility obligations;
-it does not turn a pending boundary task into an enforced guarantee.
+The [engineering record](clausid-engineering-tracker.md) covers existing checks.
+The [migration tracker](rivet-migration-tracker.md) owns evidence for the new contracts below.
+
+## Rivet read channel
+
+**Target for M001, M003 and M007.** These interfaces are planned. The existing application
+still uses LiveStore. See [ADR-0002](decisions/ADR-0002-react-views.md) and
+[ADR-0004](decisions/ADR-0004-gateway-authority.md).
+
+1. The browser requests `POST /api/actor-grants` at the Clausid origin. The discriminated
+   body selects `dashboard` without an account ID, `workspace` or `presence` with a
+   `workspaceId`, or `contract` with a `contractId`. Use existing UUID rules. Derive
+   identity from the verified Better Auth session. Check exact origin, current membership
+   and resource existence. Never create an actor on behalf of this read.
+2. Return a non-cacheable response containing `actorId`, `token` and `expiresAt` (epoch
+   milliseconds). Limit the grant to the authenticated subject and requested actor and
+   view. Start with the current socket refresh bound of 120 seconds or the remaining
+   session lifetime, whichever is shorter. Keep credentials in
+   memory, out of URLs, logs and projections. Resolve the endpoint from deployment config.
+   Require a verified actor-side identity binding. A client parameter claiming a role or
+   account ID has no authority. M001 must prove the binding with the pinned SDK.
+3. The React SDK subscribes to `viewChanged` invalidations before fetching `getView`.
+   The event carries only the granted view kind. Read results pair the kind with the
+   existing summaries and workspace lists for the dashboard, workspace details and
+   parties for a workspace, a filtered contract view or the participants snapshot.
+   Define shared Zod unions and derive public types from them. Keep private rows and
+   service credentials server-side. Emit only after commit for durable changes.
+4. For each grant, allow one read in flight. Coalesce invalidations during a read and
+   refetch before publishing a superseded response. Discard late results after any
+   account, grant or resource change. Resnapshot on reconnect and after successful
+   commands. Keep the existing dashboard refresh as a fallback until M007 proves
+   cross-actor invalidation for access and listing changes. On the Rivet path, poll
+   through the same scoped read if a refresh is needed.
+5. Reject lower contract revisions and regressions from frozen or terminal states.
+   Changes to signer progress or membership can share a draft revision. Refresh them
+   from the current authorized snapshot. Keep Yjs bytes, pending IDs and edit acks
+   on the gateway channel alone. An SDK event can never mark draft text as saved.
+
+For each connection, action and outbound delivery, check the subject, allowed view, expiry
+and current resource access. Filter signer views and participant documents separately per
+recipient. Reject all browser actor writes and administrative operations, including attempts
+to invoke gateway commands directly. On expiry stop delivery and obtain a fresh grant.
+On revocation unsubscribe, clear sensitive view state and surface access loss. Preserve the
+existing unsaved-text recovery behavior for a still-open editor. Sign-out disposes the
+session's subscriptions and client state.
+
+Preserve missing, ready and invalid view outcomes. Malformed successes and unknown events
+must not update a view. Show a protocol error and require an explicit retry. Keep HTTP
+status errors and cancellations distinct. Use the existing 401, 403 and concealed 404
+semantics. Validate SDK and internal actor results as well as public HTTP responses.
+
+## Rivet command and storage boundary
+
+Preserve the user-facing HTTP command and artifact routes, request schemas, origin checks,
+error categories and socket frames documented below. Use the gateway for all user writes,
+including workspace activity, document updates, cursor messages and privileged decisions.
+Only authenticated backend callers can invoke internal mutation actions. Recheck identity,
+membership, provider authority and fresh signing eligibility at the owning boundary.
+
+Serialize mutations per contract across asynchronous validation and recheck revision and
+digest witnesses at commit. Write each edit's bytes, receipt, revision and invalidation in
+one transaction before publishing or acknowledging. Recover a lost acknowledgement by
+replaying the same ID. Keep account-scoped review receipts and reject conflicting payloads.
+During explicit retry, keep the editor read-only until the new writable state is validated.
+Ordinary brief disconnects retain the existing tab-local queue.
+
+Commit review decisions together with the artifact they affect. Freeze copies the reviewed
+PDF. Persist the frozen version, signer set and invitation outbox atomically. Deliver outside
+the transaction. Preserve all existing input and artifact limits. The new runtime uses
+fresh synthetic stores under [ADR-0005](decisions/ADR-0005-fresh-stores.md). Existing
+deployment backup and migration instructions apply only to their named runtimes.
 
 ## Representation rules
 

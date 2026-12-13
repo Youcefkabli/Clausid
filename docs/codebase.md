@@ -1,8 +1,13 @@
 # Clausid — engineering architecture
 
-Status: Living reference; engineering adoption in progress
+Status: Living reference for the current implementation
 Owner: Clausid maintainer
-Verified against: 027772e and the current implementation; see the engineering tracker
+Verified against: `9ab9f21` for the runtime and client boundaries below
+
+For the [native Rivet target](architecture.md#native-rivet-target), follow the
+[migration tracker](rivet-migration-tracker.md). M002–M006 transfer Worker responsibilities
+to the gateway and actors. M007 replaces browser projections. M008–M011 cover review,
+signing, delivery and recovery. Update this map as each replacement lands.
 
 ## The problem the architecture solves
 

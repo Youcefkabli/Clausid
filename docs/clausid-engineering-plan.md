@@ -1,9 +1,12 @@
 # Clausid engineering adoption — implementation plan
 
-Status: Implemented locally; client activation and external qualification are separate
+Status: Delivered engineering adoption. This plan preserves the earlier scope.
 Owner: Clausid maintainer; coding agent implementing the accepted chat plan
 Issue: Not created; implementation explicitly authorized in the current chat
-Verified against: 027772e plus the preserved uncommitted foundation; see the tracker
+Verified against: `600514c` on the history of `main` at `9ab9f21`
+
+The [Rivet migration plan](rivet-migration-plan.md) now owns the implementation sequence.
+The exclusions and original scope below refer to engineering adoption only.
 
 ## Decision
 

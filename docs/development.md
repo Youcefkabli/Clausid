@@ -14,13 +14,15 @@ the dependency, next action and owner. Never put contract contents or account se
 ## Specification to implementation
 
 Small fixes can use the issue/PR alone. For multi-session, cross-boundary or architectural work,
-use a named engineering program following the [current implementation](clausid-engineering-plan.md):
+use a named engineering program following the [Rivet workstream](rivet-migration-plan.md).
+For that migration, the [tracker](rivet-migration-tracker.md) identifies the first unfinished
+task. Prepare one [execution prompt](rivet-migration-prompt.md) at a time.
 
 1. A feature reference documents current owners, complete flows, contracts, ordering and failures.
 2. `<workstream>-plan.md` records accepted outcome, requirement IDs, compatibility, exclusions and sequence.
 3. `<workstream>-tracker.md` records bounded tasks, dependencies, actual checks, revision and next action.
-4. `prompt.md` or a named prompt pack supplies executable assignments: reading, owned files, implementation,
-   regression cases, gates, stop conditions and delivery. The [current pack](prompt.md) is the concrete example.
+4. A named prompt supplies the reading, owned files, implementation, regression cases, gates,
+   stop conditions and delivery for the next task. The [engineering pack](prompt.md) is historical.
 
 The older [CSD scaffold](specs/README.md) remains as historical evidence and forwarding URLs.
 Small fixes need no document pack. Reuse [prompt template](templates/prompt.md) only when they add useful detail.

@@ -1,9 +1,14 @@
 # Workspace presence — task evidence and handoff
 
-Status: Implemented and verified locally
+Status: Delivered with the Canvas implementation
 Owner: Clausid maintainer; current coding-agent implementation
 Issue: Not created; authorized in chat
-Verified against: base 600514c9efee449096796ec73ce007aea72b721d; local uncommitted changes
+Verified against: `bc54f3d` for delivery and `9ab9f21` on `main`
+
+The [Canvas delivery record](canvas-design-tracker.md#delivery--2026-11-20) and
+[baseline CI](https://github.com/Youcefkabli/Clausid/actions/runs/44766310415) supersede
+the uncommitted status in the original entries below. The
+[Rivet tracker](rivet-migration-tracker.md) owns future presence work under M006.
 
 ## Assignment
 
@@ -63,6 +68,8 @@ suites remain serial, including fixed persistence ports 17887/17888. Started tas
 on 127.0.0.1:1025/8025 using `/private/tmp/clausid-mailpit/mailpit`; no mailbox clearing performed.
 
 ## Next action
+
+Historical handoff from the presence session. The delivery update above takes precedence.
 
 Review the local feature diff and the recorded evidence. No commit/push, remote CI, staging or
 production deployment occurred. Hosted qualification and personal Codex hook activation remain

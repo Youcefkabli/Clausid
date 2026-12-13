@@ -1,5 +1,11 @@
 # Clausid architecture
 
+The [migration plan](rivet-migration-plan.md) defines the accepted destination.
+The [tracker](rivet-migration-tracker.md) records which parts have passed verification.
+The following deployment table describes the implementation at `9ab9f21`.
+
+## Current implementation
+
 | Area                                      | Boundary                                                                                                                                                                                                         |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Web](../apps/web)                        | React and Astryx UI. Tiptap and Yjs provide collaborative editing and presence. LiveStore materializes authorized workflow data in memory.                                                                       |
@@ -68,3 +74,56 @@ For operation-by-operation data flow, write ordering and failure ownership read 
 [engineering codebase reference](codebase.md), not this deployment overview. For actual runtime
 qualification use [release qualification](runbooks/release-qualification.md); local bundle validation
 and source inspection do not establish hosted delivery or recovery.
+
+## Native Rivet target
+
+Planned for self-hosting only. [ADR-0001](decisions/ADR-0001-native-rivet.md) selects a
+single native application runtime. Existing deployment instructions stay in force for the
+current code until [retirement](rivet-migration-plan.md#m013) is qualified.
+
+```mermaid
+flowchart TB
+  subgraph Browser
+    UI[React and Astryx] --> Reads[Rivet React SDK]
+    UI --> Editor[Tiptap, Yjs and Awareness]
+  end
+  UI -->|HTTPS grants, commands, files| Gateway[Node.js gateway]
+  Editor <-->|Authenticated WebSocket| Gateway
+  Gateway --> Auth[Private Better Auth and SQLite]
+  Auth --> SMTP[SMTP]
+  Reads <-->|Scoped snapshots and events| Control
+  Gateway <-->|Private actor calls| Control
+  subgraph Self-hosted Rivet
+    Control[Control plane] --> Account[Account]
+    Control --> Workspace[Workspace]
+    Control --> Contract[Contract]
+    Control --> Presence[Presence]
+    Control --> Workflow[Workflow]
+    Account --> SQL[(SQLite per durable actor)]
+    Workspace --> SQL
+    Contract --> SQL
+    Workflow --> SQL
+    SQL --> Disks[(Control-plane disks)]
+    Disks --> Bucket[(S3-compatible bucket)]
+  end
+  Contract --> Engine[Rust and Wasm PDF engine]
+  Workflow -->|Invitation delivery| Auth
+```
+
+| Actor     | Key                 | Responsibility                                                                                                      |
+| --------- | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Account   | Verified account ID | Indexes, preferences and workspace creation receipts. Check current access before returning summaries.              |
+| Workspace | Workspace ID        | Owner, parties, invitations, metadata and contract references. Reserve ownership before exposing a workspace.       |
+| Contract  | Contract ID         | Membership, serialized edits, reviews, artifact bytes, previews, signatures, evidence and receipts in one database. |
+| Presence  | Workspace ID        | Transient tab leases and authorized per-recipient activity. Rebuild from live clients after restart.                |
+| Workflow  | Workflow ID         | Durable delivery attempts, scheduled retries and cleanup. Recheck the owning actor before external effects.         |
+
+The [read channel](contracts.md#rivet-read-channel) replaces LiveStore projections.
+The gateway carries edits and cursors in both directions. Server-side validation and
+transaction ordering still apply when an actor changes node. The Contract actor retains
+bounded PDF bytes in SQLite. Only Rivet manages the backing bucket.
+
+Use isolated single-server development and the three-instance rehearsal in
+[ADR-0005](decisions/ADR-0005-fresh-stores.md). Recovery covers both Better Auth and
+actor data. A healthy control plane alone cannot restore a user's identity or prove that
+their signed PDF survived.

@@ -43,8 +43,11 @@ The browser suite uses real workerd, Better Auth, SQLite, and Mailpit. Supply `C
 ## Development process
 
 Start with the [documentation index](docs/index.md), [agent instructions](AGENTS.md), and
-[development workflow](docs/development.md). The [contract surface](docs/contracts.md), feature references, [engineering plan](docs/clausid-engineering-plan.md),
-[tracker](docs/clausid-engineering-tracker.md) and [detailed prompt pack](docs/prompt.md) live alongside the implementation. The [enforcement map](docs/enforcement.md)
+[development workflow](docs/development.md). The active workstream is the
+[native Rivet migration and LiveStore removal](docs/rivet-migration-plan.md).
+Use its [tracker](docs/rivet-migration-tracker.md) and [current prompt](docs/rivet-migration-prompt.md).
+The runtime instructions below still apply to the current implementation.
+The [contract surface](docs/contracts.md) separates current behavior from planned interfaces. The [enforcement map](docs/enforcement.md)
 distinguishes automated checks from review and hosted qualification.
 
 ```sh
